@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Turmas{% endblock %}
+{% block content %}
+<section class="page-header">
+    <h2>Turmas</h2>
+    <p class="muted">Gerencie suas turmas aqui.</p>
+</section>
+
+<a href="{{ url_for('turmas_add') }}" class="btn-primary">Adicionar Turma</a>
+
+{% if groups %}
+    <ul class="activities-list">
+        {% for g in groups %}
+            <li class="activity-item">
+                <div>
+                    <strong>{{ g.name }}</strong>
+                    <div class="muted">{{ g.description }}</div>
+                    <div class="muted">Atividades: {{ g.activities|length }}</div>
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('turmas_edit', group_id=g.id) }}" class="btn-secondary">Editar</a>
+                    <form method="POST" action="{{ url_for('turmas_delete', group_id=g.id) }}" style="display:inline" id="form-turma-{{ g.id }}" >
+                        <button type="button" class="btn-danger" data-confirm="Deseja realmente excluir esta turma e todas as atividades vinculadas?" data-target="#form-turma-{{ g.id }}">Excluir</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Nenhuma turma encontrada.</p>
+{% endif %}
+{% endblock %}

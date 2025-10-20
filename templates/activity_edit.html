@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Editar Atividade{% endblock %}
+{% block content %}
+<section class="page-header"><h2>Editar Atividade</h2></section>
+<form method="POST" class="card form-card">
+    <label for="name">Nome da Atividade:</label>
+    <input type="text" id="name" name="name" value="{{ activity.name }}" required>
+
+    <label for="description">Descrição:</label>
+    <textarea id="description" name="description" rows="5" required>{{ activity.description }}</textarea>
+
+    <label for="school">Escola:</label>
+    <input type="text" id="school" name="school" value="{{ activity.school }}" required>
+
+    <label for="class_group_id">Turma (opcional):</label>
+    <select name="class_group_id" id="class_group_id">
+        <option value="">-- Nenhuma --</option>
+        {% for g in groups %}
+            <option value="{{ g.id }}" {% if activity.class_group_id == g.id %}selected{% endif %}>{{ g.name }}</option>
+        {% endfor %}
+    </select>
+
+    <div class="form-actions">
+        <input type="submit" value="Salvar" class="btn-primary">
+        <a href="{{ url_for('activity_detail', activity_id=activity.id) }}" class="btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

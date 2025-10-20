@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Todas as Atividades{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h2>Atividades Extracurriculares</h2>
+    <p class="muted">Lista de atividades registradas na escola.</p>
+</section>
+
+<div class="actions-bar">
+    <form method="GET" class="search-form" style="display:flex;gap:8px;align-items:center">
+        <input type="text" name="q" placeholder="Buscar por nome..." value="{{ q }}">
+        <input type="submit" value="Buscar" class="btn-primary">
+    </form>
+    <div style="margin-left:auto">
+        <a href="{{ url_for('add_activity') }}" class="btn-primary">Adicionar Atividade</a>
+        <a href="{{ url_for('turmas_list') }}" class="btn-secondary">Turmas</a>
+    </div>
+</div>
+
+{% if activities %}
+    <ul class="activities-list">
+        {% for activity in activities %}
+            <li class="activity-item">
+                <div class="activity-link">
+                    <a href="{{ url_for('activity_detail', activity_id=activity.id) }}"><strong>{{ activity.name }}</strong></a>
+                    <span class="school">{{ activity.school }}</span>
+                    {% if activity.class_group %}<div class="muted">Turma: {{ activity.class_group.name }}</div>{% endif %}
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('activity_edit', activity_id=activity.id) }}" class="btn-secondary">Editar</a>
+                    <form method="POST" action="{{ url_for('activity_delete', activity_id=activity.id) }}" style="display:inline" id="form-activity-{{ activity.id }}" >
+                        <button type="button" class="btn-danger" data-confirm="Deseja realmente excluir esta atividade?" data-target="#form-activity-{{ activity.id }}">Excluir</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="pagination">
+        {% if page > 1 %}<a href="{{ url_for('index') }}?q={{ q }}&page={{ page-1 }}&per_page={{ per_page }}" class="btn-secondary">« Anterior</a>{% endif %}
+        <span class="muted">Página {{ page }} de {{ pages }} — {{ total }} itens</span>
+        {% if page < pages %}<a href="{{ url_for('index') }}?q={{ q }}&page={{ page+1 }}&per_page={{ per_page }}" class="btn-secondary">Próxima »</a>{% endif %}
+    </div>
+{% else %}
+    <p>Nenhuma atividade encontrada. <a href="{{ url_for('add_activity') }}">Adicione uma!</a></p>
+{% endif %}
+{% endblock %}

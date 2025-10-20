@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Editar Turma{% endblock %}
+{% block content %}
+<section class="page-header"><h2>Editar Turma</h2></section>
+<form method="POST" class="card form-card">
+    <label for="name">Nome da Turma:</label>
+    <input type="text" id="name" name="name" value="{{ group.name }}" required>
+    <label for="description">Descrição (opcional):</label>
+    <textarea id="description" name="description" rows="4">{{ group.description }}</textarea>
+    <div class="form-actions">
+        <input type="submit" value="Salvar" class="btn-primary">
+        <a href="{{ url_for('turmas_list') }}" class="btn-secondary">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

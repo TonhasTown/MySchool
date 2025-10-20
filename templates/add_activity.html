@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Adicionar Atividade{% endblock %}
+
+{% block content %}
+    <section class="page-header"><h2>Adicionar Nova Atividade</h2></section>
+    <form method="POST" class="card form-card">
+        <label for="name">Nome da Atividade:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="description">Descrição:</label>
+        <textarea id="description" name="description" rows="5" required></textarea>
+
+        <label for="school">Escola:</label>
+        <input type="text" id="school" name="school" required>
+
+        <label for="class_group_id">Turma (opcional):</label>
+        <select name="class_group_id" id="class_group_id">
+            <option value="">-- Nenhuma --</option>
+            {% for g in groups %}
+                <option value="{{ g.id }}">{{ g.name }}</option>
+            {% endfor %}
+        </select>
+
+        <div class="form-actions">
+            <input type="submit" value="Adicionar Atividade" class="btn-primary">
+            <a href="{{ url_for('index') }}" class="btn-secondary">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}
